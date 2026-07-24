@@ -31,7 +31,9 @@ Thumbs.db
 # ============================================
 data/
 logs/
+log/
 *.db
+*.db.bak
 *.db-journal
 *.db-wal
 *.db-shm
