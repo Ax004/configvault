@@ -64,6 +64,7 @@ venv/
 .coverage
 htmlcov/
 *.pyc
+import_data.py
 
 # ============================================
 # Node.js / Vue (Frontend)
