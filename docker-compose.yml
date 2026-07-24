@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    image: configvault-backend:v2.0.0
+    container_name: configvault-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./log:/app/log
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+  frontend:
+    image: configvault-frontend:v2.0.0
+    container_name: configvault-frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+networks:
+  default:
+    name: configvault-network
